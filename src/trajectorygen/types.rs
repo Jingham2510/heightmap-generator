@@ -321,17 +321,24 @@ impl WayPoint{
 
         //These change based on the tool (currently set for the th_sphere)
         const X_ZERO : f32 = -67.0;
+        const X_MAX : f32 = 797.94;        
         
         const Y_ZERO : f32 = 2570.0;
+        const Y_MAX : f32 = 1691.80;
+
+        //Account for real-world pixel mismatch
+        const X_PER_PIXEL : f32 = (X_MAX - X_ZERO)/1000.0;
+        const Y_PER_PIXEL : f32 = (Y_ZERO - Y_MAX)/1000.0;
 
         const Z_ZERO : f32 = 68.36;
 
+
         Self{
-            x : point.x_f32() - X_ZERO,
+            x : (point.x_f32() * X_PER_PIXEL + X_ZERO) ,
             //Y is flipped to match real world coordinates (i.e. pixel is downwards, real world is upwards)
-            y : Y_ZERO - point.y_f32(),
-            //Put the depth into mm (and then calibrate it to the 0 position)
-            z : (depth_m * 1000.0) + Z_ZERO,
+            y : (Y_ZERO - point.y_f32() * Y_PER_PIXEL) ,
+            //Put the depth into mm 
+            z : Z_ZERO - (depth_m * 1000.0),
         }      
     }
 
