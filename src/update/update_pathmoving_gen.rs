@@ -325,7 +325,7 @@ pub fn path_gen_parse_input(app: &mut App, cmd_var : Vec<&str>) -> Result<(), an
                          PathGenMode::SHAPENEIGHBOUR=>{
                             
                              //For each point - grab the depth
-                            let depths = app.path_gen_info.difference_map.sample_points(PixelPoint::destruct_vec_copy(&app.path_gen_info.generated_points));
+                            let depths = app.path_gen_info.target_map.sample_points(PixelPoint::destruct_vec_copy(&app.path_gen_info.generated_points));
                             
                             //Turn the pixel points into waypoints
                             let waypoints : Vec<Vec<WayPoint>> = WayPoint::from_pixels(app.path_gen_info.generated_points.clone(), depths)?;
